@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITTA - Sistem Pemesanan Bahan Ajar UT</title>
+    <link rel="stylesheet" href="assets/css/landing.css">   
+    <link rel="stylesheet" href="assets/css/style.css">    
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/stok.css">
+    <link rel="stylesheet" href="assets/css/tracking.css">
+</head>
+
+<body>
+    <div id="app">
+
+        <!------ 1. Component dan Template Header ------>
+        <app-header 
+            :user="user"
+            :waktu-sekarang="waktuSekarang"
+            :current-tab="currentTab"
+            :is-logged-in="isLoggedIn"
+            @change-tab="currentTab = $event"
+            @logout="logout"
+            @open-login="showLoginModal = true">
+        </app-header>
+        
+        <main>
+
+            <!------------------------------------------------------------------------->
+            <section v-show="currentTab === 'home'">
+                <div class="banner">
+                    <div class="banner-content">
+                        <h1 v-if="isLoggedIn">{{ greetingText }}, {{ user.nama }}!</h1>
+                        <h1 v-else>{{ greetingText }}, Selamat Datang di SITTA!</h1> 
+                        <h3 class="subtitle">Sistem Informasi Pemesanan dan Distribusi Bahan Ajar Universitas Terbuka</h3>
+                        
+                    </div>
+                    <div class="gambar-welcome">
+                        <img src="/assets/img/welcome-img.webp" class="gambar" alt="welcome">
+                    </div>
+                </div>
+            </section>
+
+            <!------ 2. Component dan Template stock-table (tabel stok buku)---->
+            <section v-show="currentTab === 'stok'">
+                <ba-stock-table 
+                    v-if="dataSiap"
+                    :initial-data="state.stok"
+                    :upbjj-list="state.upbjjList"
+                    :kategori-list="state.kategoriList"
+                    @edit-buku="handleBukaModalEdit"
+                    @tambah-buku="handleBukaModalTambah">
+                </ba-stock-table>
+            </section>
+
+            <!------ 3. Component dan Template do-tracking (tabel tracking DO)------>
+            <section v-show="currentTab === 'tracking'">
+                <do-tracking 
+                    v-if="dataSiap"
+                    :tracking-data="state.tracking"
+                    :pengiriman-list="state.pengirimanList"
+                    :paket-list="state.paketList"
+                    @tambah-do="handleBukaModalDo">
+                </do-tracking>
+            </section>
+            
+            <!------------------------------------------------------->
+            <section v-show="currentTab === 'order'">
+                <div class="banner">
+                    <div class="banner-content">
+                        <h1>Halaman Pemesanan</h1>
+                        <h2>Fitur ini dalam masa pengembangan</h2>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+
+        <!------ 4. Component dan Template stock-form (tambah/edit buku baru)------>
+        <stock-form
+            :is-open="isModalOpen"
+            :mode="modeModal"
+            :initial-data="bukuForm"
+            :upbjj-list="state.upbjjList"
+            :kategori-list="state.kategoriList"
+            @close="isModalOpen = false"
+            @submit-data="handleSimpanStok">
+        </stock-form>
+
+        <!------ 5. Component dan Template do-form (tambah do pengiriman baru)------>
+        <do-form
+            :is-open="isModalDoOpen"
+            :nomor-otomatis="nomorDoOtomatis"
+            :pengiriman-list="state.pengirimanList"
+            :paket-list="state.paketList"
+            @close="isModalDoOpen = false"
+            @submit-do="handleSimpanDO">
+        </do-form>
+
+        <!------ 6. Component dan Template login-modal (form login user)------>
+        <login-modal 
+            :is-open="showLoginModal" 
+            @close="showLoginModal = false"
+            @login="handleLogin">
+        </login-modal>
+
+        <!------ 7. Component dan Template footer ------>
+        <app-footer></app-footer>
+
+    </div>
+
+    <script src="js/vue/vue.js"></script>
+    <script src="js/vue/axios.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/components/login-modal.js"></script>
+    <script src="js/components/app-header.js"></script>
+    <script src="js/components/app-footer.js"></script>
+    <script src="js/components/stock-table.js"></script>
+    <script src="js/components/stock-form.js"></script>
+    <script src="js/components/do-tracking.js"></script>
+    <script src="js/components/do-form.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
