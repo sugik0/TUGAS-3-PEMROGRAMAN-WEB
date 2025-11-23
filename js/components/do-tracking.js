@@ -1,5 +1,4 @@
 Vue.component('do-tracking', {
-    // Menerima data dari App.js (Parent)
     props: ['trackingData', 'pengirimanList', 'paketList'],
     
     template: `
@@ -57,25 +56,21 @@ Vue.component('do-tracking', {
 
     data() {
         return {
-            // State Pencarian
             nomorDoCari: '',
             hasilPencarian: null,
             pencarianGagal: false,
-
-            // State Modal (Hanya perlu tahu buka/tutup, isi form diurus do-form)
             isModalDoBuka: false
         }
     },
 
     methods: {
-        // --- Logika Pencarian ---
+        // --- Pencarian DO ---
         cariDO() {
             this.hasilPencarian = null;
             this.pencarianGagal = false;
             const data = this.trackingData;
             let ketemu = null;
 
-            // Cari by Key (Nomor DO) atau by NIM
             if (data[this.nomorDoCari]) {
                 ketemu = data[this.nomorDoCari];
             } else {

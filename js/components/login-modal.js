@@ -23,20 +23,20 @@ Vue.component('login-modal', {
         </div>
     </div>
     `,
+    
     data() {
         return {
             email: '',
             password: ''
         }
     },
+
     methods: {
         submitLogin() {
-            // Kirim data ke App.js
             this.$emit('login', {
                 email: this.email,
                 password: this.password
             });
-            // Reset password setelah submit
             this.password = '';
         }
     }

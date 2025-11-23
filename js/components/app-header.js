@@ -1,6 +1,6 @@
 Vue.component('app-header', {
     props: ['user', 'waktuSekarang', 'currentTab', 'isLoggedIn'],
-    // Template harus berisi HTML Header yang sebenarnya, BUKAN tag <app-header>
+    
     template: `
     <header>
         <nav class="main-header-nav">

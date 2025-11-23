@@ -89,27 +89,23 @@ Vue.component('ba-stock-table', {
     
     data() {
         return {
-            // Data Lokal untuk filter
             localStok: [],
             filterLokasi: '',
             filterKategori: '',
             filterHanyaMenipis: false,
             urutkanBerdasarkan: 'judul',
-            hoverStatus: null // Untuk tooltip
-        }
+            hoverStatus: null        }
     },
 
-    // Saat komponen dibuat, salin data dari props ke data lokal
     created() {
         this.localStok = JSON.parse(JSON.stringify(this.initialData));
     },
 
-    // Pantau jika data induk berubah (misal setelah loading selesai)
     watch: {
         initialData: function(newVal) {
             this.localStok = JSON.parse(JSON.stringify(newVal));
         },
-        // Fitur Dependent Options: Reset kategori jika lokasi kosong
+
         filterLokasi: function(val) {
             if (!val) this.filterKategori = '';
         }
@@ -117,7 +113,6 @@ Vue.component('ba-stock-table', {
 
     computed: {
         stokTampil() {
-            // Gunakan localStok agar tidak merusak props
             let daftar = this.localStok.slice();
             
             // 1. Filter Lokasi
@@ -146,7 +141,6 @@ Vue.component('ba-stock-table', {
     },
 
     methods: {
-        // INI YANG HILANG: Method resetFilter
         resetFilter() {
             this.filterLokasi = '';
             this.filterKategori = '';
@@ -164,7 +158,6 @@ Vue.component('ba-stock-table', {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(angka);
         },
 
-        // Kirim sinyal ke Parent (App.js) untuk buka modal
         requestEdit(buku) {
             this.$emit('edit-buku', buku);
         },

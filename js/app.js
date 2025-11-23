@@ -1,13 +1,13 @@
 var app = new Vue({
     el: '#app',
     data: {
-        currentTab: 'stok',
+        currentTab: 'home',
         dataSiap: false,
         
         // State Global
         state: {
             stok: [],
-            tracking: {}, // Object kosong untuk menampung tracking
+            tracking: {},
             upbjjList: [],
             kategoriList: [],
             pengirimanList: [],
@@ -41,14 +41,14 @@ var app = new Vue({
     
     created() {
         this.cekStatusLogin();
-        this.loadLocalData();   // 1. Load data statis (List, Tracking)
-        this.ambilDataOnline(); // 2. Load data dinamis (Stok, User) dari Database
+        this.loadLocalData();
+        this.ambilDataOnline();
         this.mulaiJam();
         this.updateGreeting();
     },
 
     computed: {
-        // Logic Nomor Otomatis
+        // Nomor DO Otomatis
         nomorDoOtomatis() {
             const tahun = new Date().getFullYear();
             const trackingData = this.state.tracking || {}; 
@@ -59,7 +59,7 @@ var app = new Vue({
     },
 
     methods: {
-        // --- 1. LOAD DATA LOKAL ---
+        // --- 1. LOAD DATA LOKAL JSON---
         async loadLocalData() {
             const localData = await apiService.getLocalData();
             if (localData) {
@@ -68,14 +68,13 @@ var app = new Vue({
                 this.state.pengirimanList = localData.pengirimanList;
                 this.state.paketList = localData.paketList || localData.paket; 
                 
-                // PERBAIKAN TRACKING: Sesuaikan dengan key di JSON ("tracking")
                 this.state.tracking = localData.tracking || {}; 
                 
                 this.dataSiap = true;
             }
         },
 
-        // --- 2. LOAD DATA DARI SERVER (DATABASE) ---
+        // --- 2. LOAD DATA DARI API SERVER MYSQL https://api.geprekndut.my.id/api.php ---
         ambilDataOnline() {
             var vm = this;
             vm.isLoading = true;
@@ -90,7 +89,7 @@ var app = new Vue({
                         vm.state.stok = apiData.stok;
                    }
 
-                    // Update User dari Database
+                    // Update User dari Database (hanya ambil data user, belum termasuk verifikasi login)
                     if (apiData.users) {
                         vm.state.dataPengguna = apiData.users;
                     }
@@ -106,7 +105,7 @@ var app = new Vue({
                 });
         },
 
-        // --- LOGIN ---
+        // --- 3. LOGIN & LOGOUT ---
         cekStatusLogin() {
             const savedUser = localStorage.getItem('loggedInUser');
             if (savedUser) {
@@ -122,7 +121,6 @@ var app = new Vue({
             const email = credentials.email.trim().toLowerCase();
             const pass = credentials.password;
 
-            // Pastikan data user sudah ada (entah dari JSON atau DB)
             if (!this.state.dataPengguna || this.state.dataPengguna.length === 0) {
                  alert("Data pengguna sedang dimuat, coba sesaat lagi."); return;
             }
@@ -153,7 +151,7 @@ var app = new Vue({
             }
         },
 
-        // --- HEADER ---
+        // --- 4. HEADER ---
         mulaiJam() {
             setInterval(() => {
                 this.waktuSekarang = new Date().toLocaleTimeString('id-ID');
@@ -169,7 +167,7 @@ var app = new Vue({
             else this.greetingText = 'Selamat Malam';
         },
 
-        // --- MODAL STOK ---
+        // --- 5. FORM MODAL STOK ---
         handleBukaModalTambah() {
             this.modeModal = 'tambah';
             this.modalTitle = 'Tambah Data Baru';
@@ -200,7 +198,7 @@ var app = new Vue({
             this.isModalOpen = false;
         },
         
-        // --- MODAL DO ---
+        // --- 6. FORM MODAL DO ---
         handleBukaModalDo() {
             this.isModalDoOpen = true;
         },
@@ -222,7 +220,6 @@ var app = new Vue({
                 ]
             };
 
-            // Simpan ke state tracking
             Vue.set(this.state.tracking, nomorBaru, dataBaru);
 
             alert(`DO Baru ${nomorBaru} Berhasil Dibuat!`);

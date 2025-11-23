@@ -73,6 +73,7 @@ Vue.component('do-form', {
             paketTerpilih: null
         }
     },
+    
     watch: {
         'localForm.paketKode': function (val) {
             if (val) {
@@ -82,6 +83,7 @@ Vue.component('do-form', {
             }
         }
     },
+
     methods: {
         simpan() {
             this.$emit('submit-do', {
